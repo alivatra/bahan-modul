@@ -1,0 +1,176 @@
+Oke kita reset mindset biar gak ribet.
+
+Gini cara **bikin project Laravel dari nol sampe keliatan jalan** — straight, no ribet.
+
+---
+
+# 🚀 1️⃣ Bikin Project Baru
+
+Buka CMD / Terminal:
+
+Masuk ke:
+
+```
+C:\xampp\htdocs
+```
+
+Lalu:
+
+```bash
+composer create-project laravel/laravel buku_app
+```
+
+Tunggu selesai.
+
+---
+
+# 🚀 2️⃣ Masuk Project & Jalanin
+
+```bash
+cd buku_app
+php artisan serve
+```
+
+Buka:
+
+```
+http://127.0.0.1:8000
+```
+
+Kalau muncul halaman Laravel → **berarti project hidup**
+
+---
+
+# 🚀 3️⃣ Setup Database (WAJIB)
+
+Buka:
+
+```
+http://localhost:8080/phpmyadmin
+```
+
+Bikin database:
+
+```
+db_buku
+```
+
+---
+
+Edit `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_buku
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+---
+
+Lalu:
+
+```bash
+php artisan config:clear
+```
+
+---
+
+# 🚀 4️⃣ Test Database
+
+```bash
+php artisan migrate
+```
+
+Kalau sukses → database connect.
+
+---
+
+# 🚀 5️⃣ Bikin CRUD (Sekali Command)
+
+```bash
+php artisan make:model Buku -mcr
+```
+
+Ini langsung bikin:
+
+* Model
+* Migration
+* Controller (resource)
+
+---
+
+# 🚀 6️⃣ Edit Migration
+
+Buka file migration → ubah jadi:
+
+```php
+Schema::create('bukus', function (Blueprint $table) {
+    $table->id();
+    $table->string('judul');
+    $table->string('penulis');
+    $table->integer('tahun');
+    $table->timestamps();
+});
+```
+
+---
+
+Lalu:
+
+```bash
+php artisan migrate
+```
+
+---
+
+# 🚀 7️⃣ Route
+
+Buka `routes/web.php`:
+
+```php
+use App\Http\Controllers\BukuController;
+
+Route::resource('buku', BukuController::class);
+```
+
+---
+
+# 🚀 8️⃣ Cek
+
+Buka:
+
+```
+http://127.0.0.1:8000/buku
+```
+
+Kalau error view → normal (belum bikin blade)
+
+---
+
+# 🎯 Intinya
+
+Urutan WAJIB:
+
+1. create-project
+2. serve
+3. setup .env
+4. migrate
+5. make:model -mcr
+6. migrate lagi
+7. route
+
+---
+
+Kalau mau paling aman:
+
+👉 kita ulang dari sini bareng sampai clean tanpa error
+👉 terus langsung bikin UI (biar keliatan jadi)
+
+Bilang aja:
+
+**"ulang bareng dari step 1"**
+atau
+**"lanjut dari sini UI"**
